@@ -288,21 +288,20 @@ export default function Home() {
   };
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex flex-col md:flex-row h-screen bg-gray-50">
       {/* Sidebar */}
-      <div className="w-96 bg-white shadow-lg overflow-y-auto">
-        <div className="p-6">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold text-gray-900">Amala Map</h1>
+      <div className="w-full md:w-96 bg-white shadow-lg overflow-y-auto max-h-[50vh] md:max-h-full">
+        <div className="p-4 md:p-6">
+          <div className="flex items-center justify-between mb-4 md:mb-6">
+            <h1 className="text-xl md:text-2xl font-bold text-gray-900">Amala Map</h1>
             <Button
               onClick={() => window.open("/register", "_blank")}
-              className="flex items-center"
+              className="flex items-center text-sm md:text-base"
             >
-              <Plus className="w-4 h-4 mr-2" />
+              <Plus className="w-4 h-4 mr-1 md:mr-2" />
               Register Spot
             </Button>
           </div>
-
           {/* Location Controls */}
           <Card className="mb-6">
             <CardHeader>
@@ -494,57 +493,58 @@ export default function Home() {
             )}
           </div>
         </div>
-      </div>
+      </div >
 
       {/* Map */}
-      <div className="flex-1 relative">
-        {mapError ? (
-          <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-            <div className="text-center p-8 bg-white rounded-lg shadow-lg">
-              <div className="text-red-600 mb-4">
-                <svg className="w-16 h-16 mx-auto" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Map Loading Error</h3>
-              <p className="text-gray-600 mb-4">{mapError}</p>
-              <div className="space-y-2 text-sm text-gray-500">
-                <p><strong>To fix this issue:</strong></p>
-                <ol className="list-decimal list-inside space-y-1 text-left">
-                  <li>Get a Google Maps API key from https://console.cloud.google.com/</li>
-                  <li>Enable "Maps JavaScript API" and "Places API"</li>
-                  <li>Update your API key in .env.local</li>
-                  <li>Restart the development server</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <>
-            <div ref={mapRef} className="w-full h-full" />
-            {!mapInstanceRef.current && !mapError && (
-              <div className="absolute inset-0 bg-gray-200 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mx-auto mb-4"></div>
-                  <p className="text-gray-600">Loading map...</p>
+      <div className="flex-1 relative h-[50vh] md:h-full">
+        {
+          mapError ? (
+            <div className="w-full h-full bg-gray-200 flex items-center justify-center" >
+              <div className="text-center p-8 bg-white rounded-lg shadow-lg">
+                <div className="text-red-600 mb-4">
+                  <svg className="w-16 h-16 mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">Map Loading Error</h3>
+                <p className="text-gray-600 mb-4">{mapError}</p>
+                <div className="space-y-2 text-sm text-gray-500">
+                  <p><strong>To fix this issue:</strong></p>
+                  <ol className="list-decimal list-inside space-y-1 text-left">
+                    <li>Get a Google Maps API key from https://console.cloud.google.com/</li>
+                    <li>Enable "Maps JavaScript API" and "Places API"</li>
+                    <li>Update your API key in .env.local</li>
+                    <li>Restart the development server</li>
+                  </ol>
                 </div>
               </div>
-            )}
-          </>
-        )}
+            </div>
+          ) : (
+            <>
+              <div ref={mapRef} className="w-full h-full" />
+              {!mapInstanceRef.current && !mapError && (
+                <div className="absolute inset-0 bg-gray-200 flex items-center justify-center">
+                  <div className="text-center">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mx-auto mb-4"></div>
+                    <p className="text-gray-600">Loading map...</p>
+                  </div>
+                </div>
+              )}
+            </>
+          )
+        }
 
         {/* Selected Spot Detail Card */}
         {selectedSpot && (
-          <div className="absolute top-4 right-4 w-96 bg-white rounded-lg shadow-xl">
-            <div className="p-6">
-              <div className="flex items-start justify-between mb-4">
-                <h2 className="text-xl font-bold">{selectedSpot.name}</h2>
+          <div className="absolute top-2 right-2 w-full max-w-xs md:max-w-md bg-white rounded-lg shadow-xl">
+            <div className="p-4 md:p-6">
+              <div className="flex items-start justify-between mb-3 md:mb-4">
+                <h2 className="text-lg md:text-xl font-bold">{selectedSpot.name}</h2>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => setSelectedSpot(null)}
                 >
-                  ×
                 </Button>
               </div>
 
@@ -593,8 +593,9 @@ export default function Home() {
               </div>
             </div>
           </div>
-        )}
-      </div>
-    </div>
+        )
+        }
+      </div >
+    </div >
   );
 }
